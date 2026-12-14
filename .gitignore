@@ -1,0 +1,6 @@
+build/
+build_cmake/
+*.o
+*.a
+*.out
+.DS_Store

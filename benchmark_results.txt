@@ -1,0 +1,144 @@
+./build/shopping_cart --benchmark
+
+----------------------------------------------------------------------------------------
+  1. Single-Unit Cart Selection (N = 20, Budget = $60)
+----------------------------------------------------------------------------------------
+
+Solver                          Score     Cost   Wt(kg)  Time(us)     States    Pruned    Gap(%)
+------------------------------------------------------------------------------------------------
+Fractional Greedy              184.15      $60      8.6         4         30         0    -0.63%
+Greedy (Value/Price)              181      $59      8.8         3         40         0     1.09%
+Greedy (Value/Weight)             159      $59      2.8         3         40         0    13.11%
+Greedy (1/2-Approx)               181      $59      8.8         6         60         0     1.09%
+DP (2D Table)                     183      $60      8.3         9       1220         0     0.00%
+DP (Divide & Conquer)             183      $60      8.4         8       1745         0     0.00%
+Branch & Bound (DFS)              183      $60      8.3        16         38        37     0.00%
+Branch & Bound (Best-First)       183      $60      8.3        18         31        32     0.00%
+Backtracking (DFS)                183      $60      8.3      1454     394230    123325     0.00%
+
+Cart Summary [DP (2D Table)]
+  Total Cost: $60 | Weight: 8.3 kg | Score: 183 | Status: Optimal
+
+  Item                      Category     Qty   Cost   Wt(kg)  Score  Aisle
+  ------------------------------------------------------------------------
+  Organic Apples (1kg)      Produce        1     $6      1.0     18      1
+  Spinach & Kale Mix        Produce        1     $5      0.4     15      1
+  Whole Milk (2L)           Dairy          1     $4      2.0     14      2
+  Greek Yogurt Tub          Dairy          1     $5      0.8     17      2
+  Sourdough Bread           Bakery         1     $5      0.7     16      3
+  Croissant Box (6x)        Bakery         1     $7      0.5     19      3
+  Rolled Oats (1kg)         Grains         1     $4      1.0     13      4
+  Pasta & Marinara Bundle   Grains         1     $7      1.2     21      4
+  Roasted Coffee Beans      Beverages      1    $13      0.5     36      7
+  Dark Chocolate 85%        Snacks         1     $4      0.2     14      8
+
+----------------------------------------------------------------------------------------
+  2. Greedy Suboptimality Case (N = 4, Budget = $100)
+----------------------------------------------------------------------------------------
+
+Solver                          Score     Cost   Wt(kg)  Time(us)     States    Pruned    Gap(%)
+------------------------------------------------------------------------------------------------
+Fractional Greedy                 202     $100      1.1         0          7         0    -1.00%
+Greedy (Value/Price)              125      $62      0.8         0          8         0    37.50%
+Greedy (1/2-Approx)               125      $62      0.8         0         12         0    37.50%
+DP (2D Table)                     200     $100      1.0         1        404         0     0.00%
+Branch & Bound (Best-First)       200     $100      1.0         5          5         6     0.00%
+
+----------------------------------------------------------------------------------------
+  3. Multi-Constraint, Multi-Unit & Category Variants
+----------------------------------------------------------------------------------------
+
+[A] Budget ($65) + Weight Limit (5.0 kg):
+
+Solver                          Score     Cost   Wt(kg)  Time(us)     States    Pruned    Gap(%)
+------------------------------------------------------------------------------------------------
+Greedy (1/2-Approx)               177      $65      3.8         2         60         0     5.85%
+DP (2D Budget+Weight)             188      $65      4.7        91      46843         0     0.00%
+Branch & Bound (DFS)              188      $65      5.0        61       1063       755     0.00%
+
+[B] Multi-Unit Stock Limit (Budget = $60):
+
+Cart Summary [DP (Bounded Binary-Split)]
+  Total Cost: $60 | Weight: 12.9 kg | Score: 204 | Status: Optimal
+
+  Item                      Category     Qty   Cost   Wt(kg)  Score  Aisle
+  ------------------------------------------------------------------------
+  Whole Milk (2L)           Dairy          3    $12      6.0     42      2
+  Greek Yogurt Tub          Dairy          3    $15      2.4     51      2
+  Sourdough Bread           Bakery         1     $5      0.7     16      3
+  Rolled Oats (1kg)         Grains         3    $12      3.0     39      4
+  Dark Chocolate 85%        Snacks         4    $16      0.8     56      8
+
+[C] Required Categories (Produce, Dairy, Protein, Grains; Budget = $60):
+
+Cart Summary [DP (Category-Constrained)]
+  Total Cost: $60 | Weight: 8.4 kg | Score: 183 | Status: Optimal
+
+  Item                      Category     Qty   Cost   Wt(kg)  Score  Aisle
+  ------------------------------------------------------------------------
+  Organic Apples (1kg)      Produce        1     $6      1.0     18      1
+  Whole Milk (2L)           Dairy          1     $4      2.0     14      2
+  Greek Yogurt Tub          Dairy          1     $5      0.8     17      2
+  Free-Range Chicken (1kg)  Protein        1    $12      1.0     34      5
+  Rolled Oats (1kg)         Grains         1     $4      1.0     13      4
+  Pasta & Marinara Bundle   Grains         1     $7      1.2     21      4
+  Sourdough Bread           Bakery         1     $5      0.7     16      3
+  Roasted Coffee Beans      Beverages      1    $13      0.5     36      7
+  Dark Chocolate 85%        Snacks         1     $4      0.2     14      8
+
+----------------------------------------------------------------------------------------
+  4. Store Aisle Navigation Route (Optimal Cart, Budget = $60)
+----------------------------------------------------------------------------------------
+
+Route [Dijkstra + Held-Karp TSP]
+  Distance: 77 m | Time: 14 us
+  Stops: Entrance -> Aisle 1: Produce -> Aisle 3: Bakery -> Aisle 4: Grains -> Aisle 2: Dairy -> Aisle 7: Beverages -> Aisle 8: Snacks -> Checkout
+  Path:  0 -> 1 -> 3 -> 4 -> 2 -> 5 -> 7 -> 8 -> 9
+
+Route [Dijkstra + 2-Opt TSP]
+  Distance: 77 m | Time: 3 us
+  Stops: Entrance -> Aisle 1: Produce -> Aisle 3: Bakery -> Aisle 4: Grains -> Aisle 2: Dairy -> Aisle 7: Beverages -> Aisle 8: Snacks -> Checkout
+  Path:  0 -> 1 -> 3 -> 4 -> 2 -> 5 -> 7 -> 8 -> 9
+
+----------------------------------------------------------------------------------------
+  5. Scaling (N = 20, 40, 150) & Large-Budget Case ($2.5M)
+----------------------------------------------------------------------------------------
+
+Random Catalog: N = 20, Budget = $240
+
+Solver                          Score     Cost   Wt(kg)  Time(us)     States    Pruned    Gap(%)
+------------------------------------------------------------------------------------------------
+Greedy (1/2-Approx)               823     $240     19.2         2         60         0     0.00%
+DP (2D Table)                     823     $240     19.2         5       4820         0     0.00%
+DP (Divide & Conquer)             823     $240     19.2         6       7425         0     0.00%
+Branch & Bound (DFS)              823     $240     19.2         4          1         1     0.00%
+Branch & Bound (Best-First)       823     $240     19.2         9          0         1     0.00%
+Backtracking (DFS)                823     $240     19.2      1302     500000    103067     0.00%
+
+Random Catalog: N = 40, Budget = $480
+
+Solver                          Score     Cost   Wt(kg)  Time(us)     States    Pruned    Gap(%)
+------------------------------------------------------------------------------------------------
+Greedy (1/2-Approx)              1451     $474     21.5         3        120         0     0.00%
+DP (2D Table)                    1451     $474     21.5        25      19240         0     0.00%
+DP (Divide & Conquer)            1451     $480     25.3        25      32719         0     0.00%
+Branch & Bound (DFS)             1451     $474     21.5        10        175       176     0.00%
+Branch & Bound (Best-First)      1451     $474     21.5        19        175       176     0.00%
+
+Random Catalog: N = 150, Budget = $1800
+
+Solver                          Score     Cost   Wt(kg)  Time(us)     States    Pruned    Gap(%)
+------------------------------------------------------------------------------------------------
+Greedy (1/2-Approx)              5641    $1798    140.5        14        450         0     0.25%
+DP (2D Table)                    5655    $1800    137.0       679     270150         0     0.00%
+DP (Divide & Conquer)            5655    $1800    137.0       267     513049         0     0.00%
+Branch & Bound (DFS)             5655    $1800    137.0        48        606       604     0.00%
+Branch & Bound (Best-First)      5655    $1800    137.0        38        142       143     0.00%
+
+Large-Budget Case (N = 30, Budget = $2,500,000):
+
+Solver                          Score     Cost   Wt(kg)  Time(us)     States    Pruned    Gap(%)
+------------------------------------------------------------------------------------------------
+Greedy (1/2-Approx)              9953 $2498200     53.4         2         90         0     0.00%
+Branch & Bound (DFS)             9953 $2498200     53.4         5         31        32     0.00%
+Branch & Bound (Best-First)      9953 $2498200     53.4         7         31        32     0.00%
