@@ -84,10 +84,10 @@ All measurements below were recorded from `./build/shopping_cart --benchmark` (c
 
 ## 5. Team Contributions & Assessment Preparation
 
-| Member | Module | Key Topics for Individual Interview |
-| :--- | :--- | :--- |
-| Member 1 (Lead) | Core types, CSV/graph loaders, CLI, benchmark harness | Data structures, benchmark methodology, edge-case handling |
-| Member 2 | `GreedySolver` | Greedy-choice property, fractional vs 0/1 counterexamples, 1/2-approximation proof |
-| Member 3 | `DPSolver` | State transitions, Hirschberg $O(B)$ space reduction, binary splitting, 2D & grouped DP |
-| Member 4 | `BnBSolver` | LP relaxation upper bounds, DFS vs Best-First PQ, why B&B beats pseudo-polynomial DP for large $B$ |
-| Member 5 | `GraphSolver` & `ItemTrie` | Dijkstra priority queue, Held-Karp bitmask DP vs 2-Opt local search, Trie prefix complexity |
+| Member | Student ID | Module | Key Topics for Individual Interview |
+| :--- | :--- | :--- | :--- |
+| Arik Sadman (Lead) | 253-15-196 | Core types, CSV/graph loaders, CLI, benchmark harness | Data structures, benchmark methodology, edge-case handling |
+| Arpita Kundu | 253-15-523 | `GreedySolver` | Greedy-choice property, fractional vs 0/1 counterexamples, 1/2-approximation proof |
+| SK Sadid | 253-25-835 | `DPSolver` | State transitions, Hirschberg $O(B)$ space reduction, binary splitting, 2D & grouped DP |
+| Jannatun Sayedatun Nesa | 253-15-386 | `BnBSolver` | LP relaxation upper bounds, DFS vs Best-First PQ, why B&B beats pseudo-polynomial DP for large $B$ |
+| Tonmoy Ahmed | 253-15-836 | `GraphSolver` & `ItemTrie` | Dijkstra priority queue, Held-Karp bitmask DP vs 2-Opt local search, Trie prefix complexity |
