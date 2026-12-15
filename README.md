@@ -12,6 +12,12 @@ C++17 implementation of shopping cart optimization and in-store route planning. 
 | **Jannatun Sayedatun Nesa** | 253-15-386 | State-Space Search | `include/bnb_solver.hpp`, `src/bnb_solver.cpp` | Baseline DFS backtracking, DFS branch-and-bound with fractional upper bound, and best-first priority-queue branch-and-bound. |
 | **Tonmoy Ahmed** | 253-15-836 | Store Routing & Search | `include/graph_solver.hpp`, `src/graph_solver.cpp` | Dijkstra shortest paths ($O((V+E)\log V)$), Held-Karp bitmask DP TSP ($O(K^2 2^K)$), nearest-neighbor + 2-opt tour heuristic, and prefix trie catalog search. |
 
+## Quick Launch (No Terminal Commands Required)
+
+- **Windows:** Double-click / tap [`launch.bat`](launch.bat). It automatically builds `build\shopping_cart.exe` on first run (using `g++`, `cmake`, or MSVC `cl`) and launches the interactive app. Pass `--rebuild` to force a fresh build.
+- **Linux (KDE / GNOME / XFCE):** Double-click / tap [`ShoppingCart.desktop`](ShoppingCart.desktop) or [`launch.sh`](launch.sh). It opens a terminal window, builds if needed, and launches the interactive app.
+- **macOS / Terminal:** Run `./launch.sh` (or double-click `launch.sh` if associated with Terminal).
+
 ## Build & Run
 
 Using Make:

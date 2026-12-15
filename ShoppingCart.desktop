@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Shopping Cart Optimizer
+Comment=Build if needed and launch Shopping Cart Optimizer & Store Navigator
+Exec=sh -c "p=\\"\\$1\\"; p=\\"\\${p#file://}\\"; [ -n \\"\\$p\\" ] && cd \\"\\$(dirname \\"\\$p\\")\\"; exec ./launch.sh" _ %k
+Icon=utilities-terminal
+Terminal=true
+Categories=Utility;

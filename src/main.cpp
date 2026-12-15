@@ -285,7 +285,13 @@ int main(int argc, char* argv[]) {
     if (!catalog_path.empty()) {
         catalog = DatasetManager::load_catalog_csv(catalog_path);
     } else {
-        catalog = DatasetManager::load_catalog_csv("data/supermarket_catalog.csv");
+        for (const char* candidate : {
+                 "data/supermarket_catalog.csv",
+                 "../data/supermarket_catalog.csv",
+                 "../../data/supermarket_catalog.csv"}) {
+            catalog = DatasetManager::load_catalog_csv(candidate);
+            if (!catalog.empty()) break;
+        }
     }
     if (catalog.empty()) {
         catalog = DatasetManager::default_supermarket_catalog();
@@ -295,7 +301,13 @@ int main(int argc, char* argv[]) {
     if (!graph_path.empty()) {
         graph = DatasetManager::load_store_graph(graph_path);
     } else {
-        graph = DatasetManager::load_store_graph("data/store_graph.txt");
+        for (const char* candidate : {
+                 "data/store_graph.txt",
+                 "../data/store_graph.txt",
+                 "../../data/store_graph.txt"}) {
+            graph = DatasetManager::load_store_graph(candidate);
+            if (graph.num_nodes > 0) break;
+        }
     }
     if (graph.num_nodes == 0) {
         graph = DatasetManager::default_store_graph();
